@@ -5,12 +5,13 @@ Humans: see [README.md](README.md).
 
 ## Project context
 
-Study from open content feeds: a remote MCP server that lets your AI client quiz you, and an Android app (planned) for offline study.
+Study content published as an open feed. An MCP server for AI clients and an Android app are planned.
 
-| Path            | What              | Stack    |
-| --------------- | ----------------- | -------- |
-| `docs/adr`      | Decision records  | Markdown |
-| `docs/runbooks` | Manual procedures | Markdown |
+| Path            | What              | Stack     |
+| --------------- | ----------------- | --------- |
+| `apps/feed`     | Study feed        | JSON Feed |
+| `docs/adr`      | Decision records  | Markdown  |
+| `docs/runbooks` | Manual procedures | Markdown  |
 
 ## Before you start
 

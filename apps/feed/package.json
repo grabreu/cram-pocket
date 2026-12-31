@@ -3,18 +3,21 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.31.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.1",
+      "onFail": "download"
+    }
+  },
   "scripts": {
-    "check": "ajv validate --spec=draft2020 -c ajv-formats -s schemas/feed.schema.json -d public/feed.json"
+    "dev": "wrangler dev",
+    "check": "ajv validate --spec=draft2020 -c ajv-formats -s schemas/feed.schema.json -d public/feed.json",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "ajv-cli": "^5.0.0",
-    "ajv-formats": "^3.0.1"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.31.0",
-      "onFail": "download"
-    }
+    "ajv-formats": "^3.0.1",
+    "wrangler": "^4.177.0"
   }
 }

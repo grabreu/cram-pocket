@@ -2,5 +2,6 @@
 
 Step-by-step procedures. One file per procedure, starting from [`template.md`](template.md).
 
-| Runbook | When to use |
-| ------- | ----------- |
+| Runbook                | When to use                   |
+| ---------------------- | ----------------------------- |
+| [`setup.md`](setup.md) | Once, before the first deploy |
