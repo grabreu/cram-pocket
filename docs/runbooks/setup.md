@@ -1,6 +1,6 @@
 # Set up the deploy
 
-> **Status:** draft
+> **Status:** tested on 2026-12-31
 
 Once, before the first deploy. PowerShell, with `gh` logged in, from the repository root. The GitHub environment `prd` must already exist.
 

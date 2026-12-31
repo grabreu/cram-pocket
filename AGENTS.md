@@ -5,13 +5,14 @@ Humans: see [README.md](README.md).
 
 ## Project context
 
-Study content published as an open feed. An MCP server for AI clients and an Android app are planned.
+Study content published as an open feed, with an MCP server for AI clients. An Android app is planned.
 
-| Path            | What              | Stack     |
-| --------------- | ----------------- | --------- |
-| `apps/feed`     | Study feed        | JSON Feed |
-| `docs/adr`      | Decision records  | Markdown  |
-| `docs/runbooks` | Manual procedures | Markdown  |
+| Path            | What              | Stack      |
+| --------------- | ----------------- | ---------- |
+| `apps/feed`     | Study feed        | JSON Feed  |
+| `apps/mcp`      | MCP server        | TypeScript |
+| `docs/adr`      | Decision records  | Markdown   |
+| `docs/runbooks` | Manual procedures | Markdown   |
 
 ## Before you start
 
