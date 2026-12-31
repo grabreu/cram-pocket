@@ -1,0 +1,47 @@
+name: MCP Pipeline
+
+on:
+  pull_request:
+    paths:
+      - "apps/mcp/**"
+      - "!apps/mcp/**/*.md"
+      - ".github/workflows/mcp.yml"
+      - ".github/workflows/_node-check.yml"
+      - ".github/workflows/_cloudflare-workers-deploy.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/mcp/**"
+      - "!apps/mcp/**/*.md"
+      - ".github/workflows/mcp.yml"
+      - ".github/workflows/_node-check.yml"
+      - ".github/workflows/_cloudflare-workers-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+
+    uses: ./.github/workflows/_node-check.yml
+    with:
+      working-directory: apps/mcp
+
+  deploy-prd:
+    name: Deploy prd
+    if: github.ref == 'refs/heads/main'
+    needs: check
+
+    uses: ./.github/workflows/_cloudflare-workers-deploy.yml
+    with:
+      environment: prd
+      working-directory: apps/mcp
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

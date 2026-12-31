@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cram-pocket-mcp",
+  "compatibility_date": "2026-12-01",
+  "main": "src/index.ts",
+  "vars": {
+    "FEED_URL": "https://cram-pocket-feed.grabreu.workers.dev",
+  },
+}
