@@ -1,0 +1,30 @@
+name: Feed Pipeline
+
+on:
+  pull_request:
+    paths:
+      - "apps/feed/**"
+      - "!apps/feed/**/*.md"
+      - ".github/workflows/feed.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/feed/**"
+      - "!apps/feed/**/*.md"
+      - ".github/workflows/feed.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feed-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    uses: ./.github/workflows/_node-check.yml
+    with:
+      working-directory: .
