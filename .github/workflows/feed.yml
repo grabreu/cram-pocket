@@ -6,6 +6,7 @@ on:
       - "apps/feed/**"
       - "!apps/feed/**/*.md"
       - ".github/workflows/feed.yml"
+      - ".github/workflows/_node-check.yml"
   push:
     branches:
       - main
@@ -13,6 +14,7 @@ on:
       - "apps/feed/**"
       - "!apps/feed/**/*.md"
       - ".github/workflows/feed.yml"
+      - ".github/workflows/_node-check.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,4 +29,4 @@ jobs:
     name: Check
     uses: ./.github/workflows/_node-check.yml
     with:
-      working-directory: .
+      working-directory: apps/feed
