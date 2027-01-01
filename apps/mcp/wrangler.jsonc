@@ -3,7 +3,10 @@
   "name": "cram-pocket-mcp",
   "compatibility_date": "2026-12-01",
   "main": "src/index.ts",
+  "routes": [
+    { "pattern": "mcp.cram-pocket.grabreu.dev", "custom_domain": true },
+  ],
   "vars": {
-    "FEED_URL": "https://cram-pocket-feed.grabreu.workers.dev",
+    "FEED_URL": "https://feed.cram-pocket.grabreu.dev",
   },
 }
