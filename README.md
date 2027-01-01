@@ -6,7 +6,9 @@
 
 Study content published as an open feed, with an MCP server for AI clients. An Android app is planned.
 
-Feed: <https://cram-pocket-feed.grabreu.workers.dev/feed.json>
+Feed: <https://feed.cram-pocket.grabreu.dev/feed.json>
+
+MCP server: <https://mcp.cram-pocket.grabreu.dev>
 
 Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 

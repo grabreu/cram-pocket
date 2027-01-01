@@ -3,6 +3,9 @@
   "name": "cram-pocket-feed",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+  },
+  "routes": [
+    { "pattern": "feed.cram-pocket.grabreu.dev", "custom_domain": true },
+  ],
 }
