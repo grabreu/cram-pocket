@@ -181,6 +181,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  fast-json-patch: ^3.1.1
+  ws: ^8.23.4
+
 importers:
 
   .:
@@ -682,15 +686,11 @@ packages:
     engines: {node: '>=4'}
     hasBin: true
 
-  fast-deep-equal@2.0.1:
-    resolution: {integrity: sha512-bCK/2Z4zLidyB4ReuIsvALH6w31YfAQDmXMqMx6FyfHqvBxtjC0eRumeSu4Bs3XtXwpyIywtSTrVT99BxY1f9w==}
-
   fast-deep-equal@3.1.5:
     resolution: {integrity: sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ==}
 
-  fast-json-patch@2.2.2:
-    resolution: {integrity: sha512-hwJab2GVCtC0KVI3KjAD7wk6h90lMlZGbyBao2VPnWQd2WshZw2/WxPnwlIQTLcZo5iTNTmGFoMQttqoeN/eZQ==}
-    engines: {node: '>= 0.4.0'}
+  fast-json-patch@3.2.1:
+    resolution: {integrity: sha512-Brt3h3grOafqydLKpK7TClnIHFE9ScO0oLiaic+m3N+3eVDh5JVmpWgusp1HhDOx0P31SfCpXug0syv75zlzCQ==}
 
   fast-uri@3.1.9:
     resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
@@ -944,8 +944,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1234,7 +1234,7 @@ snapshots:
   ajv-cli@5.0.0:
     dependencies:
       ajv: 8.21.0
-      fast-json-patch: 2.2.2
+      fast-json-patch: 3.2.1
       glob: 7.2.3
       js-yaml: 3.15.3
       json-schema-migrate: 2.0.0
@@ -1308,13 +1308,9 @@ snapshots:
 
   esprima@4.0.1: {}
 
-  fast-deep-equal@2.0.1: {}
-
   fast-deep-equal@3.1.5: {}
 
-  fast-json-patch@2.2.2:
-    dependencies:
-      fast-deep-equal: 2.0.1
+  fast-json-patch@3.2.1: {}
 
   fast-uri@3.1.9: {}
 
@@ -1362,7 +1358,7 @@ snapshots:
       sharp: 0.35.5(@types/node@26.6.12)
       undici: 8.13.1
       workerd: 1.20261217.1
-      ws: 8.23.1
+      ws: 8.23.4
       youch: 4.1.0-beta.10
       zod: 4.6.6
     transitivePeerDependencies:
@@ -1474,7 +1470,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   youch-core@0.3.3:
     dependencies:
