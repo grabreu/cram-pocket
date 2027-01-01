@@ -6,8 +6,6 @@ on:
       - "apps/mcp/**"
       - "!apps/mcp/**/*.md"
       - ".github/workflows/mcp.yml"
-      - ".github/workflows/_node-check.yml"
-      - ".github/workflows/_cloudflare-workers-deploy.yml"
   push:
     branches:
       - main
@@ -15,8 +13,6 @@ on:
       - "apps/mcp/**"
       - "!apps/mcp/**/*.md"
       - ".github/workflows/mcp.yml"
-      - ".github/workflows/_node-check.yml"
-      - ".github/workflows/_cloudflare-workers-deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,19 +23,19 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: Check
+  build:
+    name: Build
 
-    uses: ./.github/workflows/_node-check.yml
+    uses: grabreu/workflows/.github/workflows/node-build.yml@ab0dd71be29f47824335b52313dec9b21dfb58a1
     with:
       working-directory: apps/mcp
 
   deploy-prd:
     name: Deploy prd
     if: github.ref == 'refs/heads/main'
-    needs: check
+    needs: build
 
-    uses: ./.github/workflows/_cloudflare-workers-deploy.yml
+    uses: grabreu/workflows/.github/workflows/cloudflare-workers-deploy.yml@ab0dd71be29f47824335b52313dec9b21dfb58a1
     with:
       environment: prd
       working-directory: apps/mcp
